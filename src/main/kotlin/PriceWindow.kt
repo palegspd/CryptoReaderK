@@ -1,13 +1,20 @@
 package org.example
 
-import java.util.*
-fun createPriceWindow(maxSize: Int): ArrayDeque<Double> {
-    return ArrayDeque<Double>(maxSize)
-}
-fun addPriceToWindow(window: ArrayDeque<Double>, price: Double, maxSize: Int): String{
-    window.addLast(price)
-    if (window.size > maxSize) {
-        window.removeFirst()
+class PriceWindow{
+    private val window: ArrayDeque<PricePoint> = ArrayDeque<PricePoint>()
+
+    fun addPrice(point: PricePoint) {
+        window.addLast(point)
+        while(window.last().timeStamp - window.first().timeStamp >= 60_000_000){
+            window.removeFirst()
+        }
     }
-    return window.joinToString(prefix = "Current prices: ", postfix = " USD")
+
+    fun sharePoints(): List<PricePoint>{
+        return window.toList()
+    }
+    fun size(): Int{
+        return window.size
+    }
+
 }
